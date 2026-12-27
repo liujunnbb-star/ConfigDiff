@@ -1,0 +1,8 @@
+key,status,before_type,after_type,before,after
+api_token,changed,str,str,<REDACTED>,<REDACTED>
+dataset.max_samples,type_changed,int,str,1000,"""1000"""
+seed,changed,int,int,42,7
+train.batch_size,removed,int,,32,
+train.fp16,type_changed,bool,int,true,1
+train.lr,changed,float,float,0.001,0.0005
+train.warmup_steps,added,,int,,100

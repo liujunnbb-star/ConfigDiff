@@ -1,0 +1,13 @@
+{
+  "seed": 7,
+  "dataset": {
+    "version": "v2",
+    "max_samples": "1000"
+  },
+  "train": {
+    "lr": 0.0005,
+    "fp16": 1,
+    "warmup_steps": 100
+  },
+  "api_token": "synth_new_value_0002"
+}

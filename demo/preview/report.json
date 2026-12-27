@@ -1,0 +1,124 @@
+{
+  "summary": {
+    "baseline": "base.json",
+    "candidate": "cand.json",
+    "total_keys": 8,
+    "unchanged": 1,
+    "changed": 3,
+    "type_changed": 2,
+    "added": 1,
+    "removed": 1,
+    "errors": 3,
+    "warnings": 3,
+    "infos": 1
+  },
+  "rows": [
+    {
+      "key": "api_token",
+      "status": "changed",
+      "before": "<REDACTED>",
+      "after": "<REDACTED>",
+      "before_type": "str",
+      "after_type": "str"
+    },
+    {
+      "key": "dataset.max_samples",
+      "status": "type_changed",
+      "before": "1000",
+      "after": "\"1000\"",
+      "before_type": "int",
+      "after_type": "str"
+    },
+    {
+      "key": "seed",
+      "status": "changed",
+      "before": "42",
+      "after": "7",
+      "before_type": "int",
+      "after_type": "int"
+    },
+    {
+      "key": "train.batch_size",
+      "status": "removed",
+      "before": "32",
+      "after": "",
+      "before_type": "int",
+      "after_type": ""
+    },
+    {
+      "key": "train.fp16",
+      "status": "type_changed",
+      "before": "true",
+      "after": "1",
+      "before_type": "bool",
+      "after_type": "int"
+    },
+    {
+      "key": "train.lr",
+      "status": "changed",
+      "before": "0.001",
+      "after": "0.0005",
+      "before_type": "float",
+      "after_type": "float"
+    },
+    {
+      "key": "train.warmup_steps",
+      "status": "added",
+      "before": "",
+      "after": "100",
+      "before_type": "",
+      "after_type": "int"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "ERROR",
+      "code": "TYPE_DRIFT",
+      "key": "dataset.max_samples",
+      "message": "key 'dataset.max_samples' changed type from int (1000) to str (\"1000\")",
+      "hint": "Fix silent type drift (e.g. int vs str or bool vs int)."
+    },
+    {
+      "severity": "ERROR",
+      "code": "LOCKED_KEY_MODIFIED",
+      "key": "seed",
+      "message": "locked key 'seed' changed from 42 to 7",
+      "hint": "Revert mutation to locked experiment/production key or update baseline."
+    },
+    {
+      "severity": "ERROR",
+      "code": "TYPE_DRIFT",
+      "key": "train.fp16",
+      "message": "key 'train.fp16' changed type from bool (true) to int (1)",
+      "hint": "Fix silent type drift (e.g. int vs str or bool vs int)."
+    },
+    {
+      "severity": "WARN",
+      "code": "VALUE_CHANGED",
+      "key": "api_token",
+      "message": "key 'api_token' changed from <REDACTED> to <REDACTED>",
+      "hint": "Verify this parameter change was intentional."
+    },
+    {
+      "severity": "WARN",
+      "code": "KEY_REMOVED",
+      "key": "train.batch_size",
+      "message": "key 'train.batch_size' was removed (was 32)",
+      "hint": "Restore removed setting or confirm intentional deprecation."
+    },
+    {
+      "severity": "WARN",
+      "code": "VALUE_CHANGED",
+      "key": "train.lr",
+      "message": "key 'train.lr' changed from 0.001 to 0.0005",
+      "hint": "Verify this parameter change was intentional."
+    },
+    {
+      "severity": "INFO",
+      "code": "KEY_ADDED",
+      "key": "train.warmup_steps",
+      "message": "new key 'train.warmup_steps' added (100)",
+      "hint": "Confirm the new parameter is documented and expected."
+    }
+  ]
+}

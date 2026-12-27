@@ -1,0 +1,4 @@
+interface:
+  display_name: "ConfigDiff"
+  short_description: "Compare JSON/YAML/ENV/INI configs for strict type drift and locked-key mutations"
+  default_prompt: "Use $config-diff to compare these baseline and candidate configs with strict type checking and locked-key protection."
